@@ -3,7 +3,7 @@
 ## 1. Dữ liệu và quy ước
 
 - **Weight khởi tạo:** `yolo26n.pt` (COCO), được ghi trong metrics của cả baseline và các vòng train.
-- **Tập test:** 30 ảnh, kích thước 480 × 300, lấy từ ba đoạn ghi R04, R05 và R06. Các kết quả đều dùng cùng SHA-256 `a47535c67fcaed93f866a49f7aaefc5d89f34fae28b01d7abb55db516dbe051c`; khớp `labels/test.sha256`. Commit chốt test `08349af` đứng trước các commit nhãn vòng 0, 1, 2. Test được giữ cố định và tách khỏi pool train.
+- **Tập test:** 30 ảnh, kích thước 480 × 300, lấy từ ba đoạn ghi R04, R05 và R06. Các kết quả đều dùng cùng SHA-256 `a47535c67fcaed93f866a49f7aaefc5d89f34fae28b01d7abb55db516dbe051c`; khớp `labels/test.sha256`. Commit `08349af` (“Chot bo test”, 2026-12-03) chính là mốc khóa bộ test: commit này lưu nhãn 30 ảnh trong `labels/test.xml` và mã SHA-256 trong `labels/test.sha256`, trước các commit gán nhãn train round0–2. Vì vậy, các vòng được so sánh trên cùng một tập test cố định, tách khỏi pool train.
 - **Số box test:** `car` 86, `truck` 9, `pedestrian` 13 (tổng 108 box).
 - **Vòng 0:** 20 ảnh khởi tạo từ pool theo seed 42 qua `tools/al.py init`; danh sách nằm trong `selections/round0.txt`. Mục tiêu là có tập khởi đầu trải qua nhiều đoạn ghi/tình huống trước khi dùng độ bất định của model. Vòng 1 và 2 mỗi vòng chọn 15 ảnh từ pool bằng active learning.
 - **Quy ước nhãn:** theo `docs/GUIDELINE.md`: ba lớp `car`, `truck`, `pedestrian`; box phần nhìn thấy; ngưỡng chiều cao 16 px; không gán rơ-moóc, xe buýt, xe đạp/xe máy, đèn và biển báo. Không tìm thấy quy ước ngoại lệ riêng trong tệp bài làm.
